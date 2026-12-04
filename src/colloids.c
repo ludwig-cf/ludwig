@@ -106,8 +106,6 @@ int colloids_info_initialise(pe_t * pe, cs_t * cs,
   info->nsubgrid = 0;
   info->rho0 = options->rho0;
 
-  info->isgravity   = 0;
-  info->isbuoyancy  = 0;
   info->fgravity[X] = 0.0;
   info->fgravity[Y] = 0.0;
   info->fgravity[Z] = 0.0;
@@ -1619,7 +1617,7 @@ int colloids_buoyancy_set(colloids_info_t * cinfo, const double b[3]) {
 
   assert(cinfo);
 
-  cinfo->isbuoyancy = (b[X] != 0.0 || b[Y] != 0.0 || b[Z] != 0.0);
+  cinfo->options.isbuoyancy = (b[X] != 0.0 || b[Y] != 0.0 || b[Z] != 0.0);
   cinfo->bgravity[X] = b[X];
   cinfo->bgravity[Y] = b[Y];
   cinfo->bgravity[Z] = b[Z];
@@ -1631,13 +1629,17 @@ int colloids_buoyancy_set(colloids_info_t * cinfo, const double b[3]) {
  *
  *  colloids_gravity_set
  *
+ *  Setting gravity automatically sets the counter balanacing force to "on".
+ *  Switch that off independently if required.
+ *
  *****************************************************************************/
 
 int colloids_gravity_set(colloids_info_t * cinfo, const double g[3]) {
 
   assert(cinfo);
 
-  cinfo->isgravity = (g[X] != 0 || g[Y] != 0.0 || g[Z] != 0.0);
+  cinfo->options.isgravity = (g[X] != 0 || g[Y] != 0.0 || g[Z] != 0.0);
+  cinfo->options.iscountergravity = cinfo->options.isgravity;
   cinfo->fgravity[X] = g[X];
   cinfo->fgravity[Y] = g[Y];
   cinfo->fgravity[Z] = g[Z];

@@ -54,15 +54,15 @@ int test_interaction_suite(void) {
 
 int test_colloids_update_forces_external(pe_t * pe) {
 
-  int ifail = 0;
-  int ncells[3] = {8, 8, 8};
-  cs_t * cs = NULL;
-  colloid_t * pc = NULL;
+  int         ifail     = 0;
+  int         ncells[3] = {8, 8, 8};
+  cs_t *      cs        = NULL;
+  colloid_t * pc        = NULL;
 
   colloid_options_t opts  = colloid_options_ncell(ncells);
   colloids_info_t * cinfo = NULL;
 
-  double s[3] = {1.0, 0.0, 0.0};  /* A magnetic dipole */
+  double s[3] = {1.0, 0.0, 0.0}; /* A magnetic dipole */
 
   cs_create(pe, &cs);
   cs_init(cs);
@@ -70,7 +70,7 @@ int test_colloids_update_forces_external(pe_t * pe) {
 
   {
     /* Add a sample colloid to list */
-    int index = 1;
+    int    index = 1;
     double a0    = 2.3;
     double ah    = 2.3;
     double r0[3] = {2.0, 2.0, 2.0};
@@ -80,7 +80,9 @@ int test_colloids_update_forces_external(pe_t * pe) {
     colloid_state_init_sphere(index, a0, ah, r0, &state);
     colloids_info_add_local(cinfo, &state, &pc);
     if (pc) {
-      pc->s.s[X] = s[X]; pc->s.s[Y] = s[Y]; pc->s.s[Z] = s[Z];
+      pc->s.s[X] = s[X];
+      pc->s.s[Y] = s[Y];
+      pc->s.s[Z] = s[Z];
     }
     colloids_info_update_lists(cinfo);
   }
@@ -88,8 +90,8 @@ int test_colloids_update_forces_external(pe_t * pe) {
   {
     /* Gravitation/sedimentation */
 
-    physics_t * phys = NULL;
-    double fg[3] = {0.01, 0.02, 0.03};
+    physics_t * phys  = NULL;
+    double      fg[3] = {0.01, 0.02, 0.03};
 
     physics_create(pe, &phys);
 
@@ -106,15 +108,18 @@ int test_colloids_update_forces_external(pe_t * pe) {
   {
     /* Magnetic torque */
 
-    physics_t * phys = NULL;
-    double b0[3] = {0.01, 0.02, 0.03};
+    physics_t * phys  = NULL;
+    double      b0[3] = {0.01, 0.02, 0.03};
     physics_create(pe, &phys);
     physics_b0_set(phys, b0);
     colloids_update_forces_external(cinfo, phys);
     if (pc) {
-      assert(fabs(pc->torque[X] - (s[Y]*b0[Z] - s[Z]*b0[Y])) < DBL_EPSILON);
-      assert(fabs(pc->torque[Y] - (s[Z]*b0[X] - s[X]*b0[Z])) < DBL_EPSILON);
-      assert(fabs(pc->torque[Z] - (s[X]*b0[Y] - s[Y]*b0[X])) < DBL_EPSILON);
+      assert(fabs(pc->torque[X] - (s[Y] * b0[Z] - s[Z] * b0[Y])) <
+             DBL_EPSILON);
+      assert(fabs(pc->torque[Y] - (s[Z] * b0[X] - s[X] * b0[Z])) <
+             DBL_EPSILON);
+      assert(fabs(pc->torque[Z] - (s[X] * b0[Y] - s[Y] * b0[X])) <
+             DBL_EPSILON);
     }
     physics_free(phys);
   }
@@ -133,10 +138,10 @@ int test_colloids_update_forces_external(pe_t * pe) {
 
 int test_colloids_update_forces_fluid_body_force(pe_t * pe) {
 
-  int ifail = 0;
-  int ncells[3] = {8, 8, 8};
-  cs_t * cs = NULL;
-  colloid_t * pc = NULL;
+  int         ifail     = 0;
+  int         ncells[3] = {8, 8, 8};
+  cs_t *      cs        = NULL;
+  colloid_t * pc        = NULL;
 
   colloid_options_t opts  = colloid_options_ncell(ncells);
   colloids_info_t * cinfo = NULL;
@@ -147,7 +152,7 @@ int test_colloids_update_forces_fluid_body_force(pe_t * pe) {
 
   {
     /* Add a sample colloid to list */
-    int index = 1;
+    int    index = 1;
     double r0[3] = {2.0, 2.0, 2.0};
     double a0    = 0.5; /* discrete volume should be unity */
     double ah    = 0.5;
@@ -162,12 +167,12 @@ int test_colloids_update_forces_fluid_body_force(pe_t * pe) {
   {
     /* Gravity check: no body force contribution on colloid... */
 
-    physics_t * phys = NULL;
-    double fb[3] = {0.01, 0.02, 0.03};
+    physics_t * phys  = NULL;
+    double      fb[3] = {0.01, 0.02, 0.03};
     physics_create(pe, &phys);
     physics_fbody_set(phys, fb);
 
-    cinfo->isgravity = 1;
+    cinfo->options.isgravity = 1;
 
     colloids_update_forces_fluid_body_force(cinfo, phys);
     if (pc) {
@@ -180,12 +185,12 @@ int test_colloids_update_forces_fluid_body_force(pe_t * pe) {
 
   {
     /* No gravity, body force... */
-    physics_t * phys = NULL;
-    double fb[3] = {0.01, 0.02, 0.03};
+    physics_t * phys  = NULL;
+    double      fb[3] = {0.01, 0.02, 0.03};
     physics_create(pe, &phys);
     physics_fbody_set(phys, fb);
 
-    cinfo->isgravity = 0;
+    cinfo->options.isgravity = 0;
 
     colloids_update_forces_fluid_body_force(cinfo, phys);
     if (pc) {
@@ -211,13 +216,13 @@ int test_colloids_update_forces_fluid_body_force(pe_t * pe) {
 
 int test_colloids_update_forces_buoyancy(pe_t * pe) {
 
-  int ifail = 0;
-  int ncells[3] = {8, 8, 8};
-  cs_t * cs = NULL;
+  int    ifail     = 0;
+  int    ncells[3] = {8, 8, 8};
+  cs_t * cs        = NULL;
 
   map_options_t opts = map_options_default();
-  map_t * map = NULL;
-  colloid_t * pc = NULL;
+  map_t *       map  = NULL;
+  colloid_t *   pc   = NULL;
 
   colloid_options_t options = colloid_options_ncell(ncells);
   colloids_info_t * cinfo   = NULL;
@@ -229,7 +234,7 @@ int test_colloids_update_forces_buoyancy(pe_t * pe) {
 
   {
     /* Add a sample colloid to list */
-    int index = 1;
+    int    index = 1;
     double r0[3] = {2.0, 2.0, 2.0};
     double a0    = 2.3;
     double ah    = 2.3;
@@ -248,11 +253,17 @@ int test_colloids_update_forces_buoyancy(pe_t * pe) {
     colloids_update_forces_buoyancy(cinfo, map, phys);
 
     if (pc) {
-      if (fabs(pc->force[X] - 0.0) > DBL_EPSILON) ifail = -1;
+      if (fabs(pc->force[X] - 0.0) > DBL_EPSILON) {
+        ifail = -1;
+      }
       assert(ifail == 0);
-      if (fabs(pc->force[Y] - 0.0) > DBL_EPSILON) ifail = -1;
+      if (fabs(pc->force[Y] - 0.0) > DBL_EPSILON) {
+        ifail = -1;
+      }
       assert(ifail == 0);
-      if (fabs(pc->force[Z] - 0.0) > DBL_EPSILON) ifail = -1;
+      if (fabs(pc->force[Z] - 0.0) > DBL_EPSILON) {
+        ifail = -1;
+      }
       assert(ifail == 0);
     }
     physics_free(phys);
@@ -261,8 +272,8 @@ int test_colloids_update_forces_buoyancy(pe_t * pe) {
   {
     /* With buoynacy */
     physics_t * phys = NULL;
-    double b[3] = {0.0, 0.0, 1.0};
-    double vol = 0.0;
+    double      b[3] = {0.0, 0.0, 1.0};
+    double      vol  = 0.0;
     physics_create(pe, &phys);
 
     colloids_buoyancy_set(cinfo, b);

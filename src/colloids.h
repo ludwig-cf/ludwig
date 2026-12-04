@@ -111,8 +111,6 @@ struct colloids_info_s {
 
   double rho0;                /* Mean density (usually matches fluid) */
 
-  int isgravity;              /* Gravity flag */
-  int isbuoyancy;             /* Buoyancy flag */
   double fgravity[3];         /* External "gravity" force (per colloid) */
   double bgravity[3];         /* External "buoyancy" force (per unit vol) */
 

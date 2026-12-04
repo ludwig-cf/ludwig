@@ -699,11 +699,22 @@ int colloids_rt_gravity(pe_t * pe, rt_t * rt, colloids_info_t * cinfo) {
   rt_double_parameter_vector(rt, "colloid_gravity", g);
   colloids_gravity_set(cinfo, g);
 
-  if (cinfo->isgravity) {
+  if (cinfo->options.isgravity) {
     pe_info(pe, "\n");
     pe_info(pe, "Sedimentation force on:       yes\n");
     pe_info(pe, "Sedimentation force:         %14.7e %14.7e %14.7e\n",
 	 g[X], g[Y], g[Z]);
+  }
+
+  if (cinfo->options.isgravity) {
+    /* Default counter-balancing force on fluid is "yes" */
+    /* Check for "off" switch */
+    int ispresent = rt_key_present(rt, "colloid_gravity_counterbalance");
+    if (ispresent) {
+      int value = rt_switch(rt, "colloid_gravity_counterbalance");
+      cinfo->options.iscountergravity = value;
+      pe_info(pe, "Counterbalancing force on:    %s\n", value ? "yes" : "no");
+    }
   }
 
   {
@@ -716,7 +727,7 @@ int colloids_rt_gravity(pe_t * pe, rt_t * rt, colloids_info_t * cinfo) {
       pe_info(pe, "\n");
       pe_info(pe, "Colloid buoyancy force:      %14.7e %14.7e %14.7e\n",
 	      b[X], b[Y], b[Z]);
-      if (cinfo->isgravity) {
+      if (cinfo->options.isgravity) {
 	pe_exit(pe, "Buoyancy and gravity both set; use one only!\n");
       }
     }

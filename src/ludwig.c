@@ -2146,7 +2146,7 @@ static int ludwig_colloids_update_low_freq(ludwig_t * ludwig) {
   colloids_halo_state(ludwig->collinfo);
 
   interact_compute(ludwig->interact, ludwig->collinfo, ludwig->map,
-        	     ludwig->psi, ludwig->ewald);
+                   ludwig->ewald);
 
   subgrid_force_from_particles(ludwig->collinfo, ludwig->hydro, ludwig->wall);
 
@@ -2215,7 +2215,7 @@ int ludwig_colloids_update(ludwig_t * ludwig) {
   TIMER_start(TIMER_FORCES);
 
   interact_compute(ludwig->interact, ludwig->collinfo, ludwig->map,
-		   ludwig->psi, ludwig->ewald);
+                   ludwig->ewald);
   subgrid_force_from_particles(ludwig->collinfo, ludwig->hydro, ludwig->wall);
 
   TIMER_stop(TIMER_FORCES);

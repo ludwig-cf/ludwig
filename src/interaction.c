@@ -180,7 +180,7 @@ int interact_statistic_add(interact_t * obj, interact_enum_t it, void * pot,
  *****************************************************************************/
 
 int interact_compute(interact_t * interact, colloids_info_t * cinfo,
-		     map_t * map, psi_t * psi, ewald_t * ewald) {
+		     map_t * map, ewald_t * ewald) {
 
   int nc;
 
@@ -460,7 +460,7 @@ int colloids_update_forces_fluid_gravity(colloids_info_t * cinfo,
   colloids_info_ntotal(cinfo, &nc);
   if (nc == 0) return 0;
 
-  if (cinfo->isgravity) {
+  if (cinfo->options.iscountergravity) {
 
     assert(map);
     map_volume_allreduce(map, MAP_FLUID, &nsfluid);
@@ -496,7 +496,7 @@ int colloids_update_forces_fluid_body_force(colloids_info_t * cinfo,
 
   assert(cinfo);
 
-  if (cinfo->isgravity || cinfo->isbuoyancy) {
+  if (cinfo->options.isgravity || cinfo->options.isbuoyancy) {
     /* Gravity => cannot have body force; do nothing */
   }
   else {
@@ -921,7 +921,7 @@ int colloids_update_forces_buoyancy(colloids_info_t * cinfo, map_t * map,
   assert(map);
   assert(phys);
 
-  if (cinfo->isbuoyancy == 0) return 0;
+  if (cinfo->options.isbuoyancy == 0) return 0;
 
   {
     colloid_t * pc = NULL;
