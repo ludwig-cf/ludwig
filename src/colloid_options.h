@@ -24,6 +24,10 @@ struct colloid_options_s {
   int    nvel;                /* discrete velocities in model */
   int    bbl_build_freq;      /* every so many timesteps */
 
+  int isgravity;              /* Gravity flag */
+  int isbuoyancy;             /* Buoyancy flag */
+  int iscountergravity;       /* Force on fluid to counteract gravity flag */
+
   double rho0;                /* Colloid density (uniform) */
   double drmax;               /* Max. colloid displacement update per step */
 

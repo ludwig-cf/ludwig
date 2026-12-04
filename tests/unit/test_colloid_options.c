@@ -77,6 +77,10 @@ int test_colloid_options_default(void) {
 
   assert(options.bbl_build_freq == 1);
 
+  assert(options.isgravity        == 0);
+  assert(options.isbuoyancy       == 0);
+  assert(options.iscountergravity == 0);
+
   if (fabs(options.rho0  - 1.0) > DBL_EPSILON) ifail = -1;
   assert(ifail == 0);
 
@@ -90,7 +94,7 @@ int test_colloid_options_default(void) {
   assert(options.have_colloids == 0);
 
   /* If the size changes, the tests must change */
-  assert(sizeof(colloid_options_t) == 96);
+  assert(sizeof(colloid_options_t) == 104);
 
   return ifail;
 }
@@ -291,6 +295,9 @@ int test_colloid_options_from_json(void) {
                        "\"ncell\": [3, 4, 5], "
                        "\"nvel\": 27, "
                        "\"bbl_build_freq\": 10, "
+                       "\"gravity\": true, "
+                       "\"buoyancy\": true, "
+                       "\"countergravity\": true, "
                        "\"rho0\": 2.00, "
                        "\"drmax\": 1.00, "
                        "\"Input options\": { "
@@ -318,6 +325,9 @@ int test_colloid_options_from_json(void) {
       assert(opts.nvel     == 27);
 
       assert(opts.bbl_build_freq == 10);
+      assert(opts.isgravity == 1);
+      assert(opts.isbuoyancy == 1);
+      assert(opts.iscountergravity == 1);
 
       assert(fabs(opts.rho0 - 2.0)  < DBL_EPSILON);
       assert(fabs(opts.drmax - 1.0) < DBL_EPSILON);

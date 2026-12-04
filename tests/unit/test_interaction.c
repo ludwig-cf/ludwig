@@ -167,7 +167,7 @@ int test_colloids_update_forces_fluid_body_force(pe_t * pe) {
     physics_create(pe, &phys);
     physics_fbody_set(phys, fb);
 
-    cinfo->isgravity = 1;
+    cinfo->options.isgravity = 1;
 
     colloids_update_forces_fluid_body_force(cinfo, phys);
     if (pc) {
@@ -185,7 +185,7 @@ int test_colloids_update_forces_fluid_body_force(pe_t * pe) {
     physics_create(pe, &phys);
     physics_fbody_set(phys, fb);
 
-    cinfo->isgravity = 0;
+    cinfo->options.isgravity = 0;
 
     colloids_update_forces_fluid_body_force(cinfo, phys);
     if (pc) {

@@ -37,14 +37,17 @@ colloid_options_t colloid_options_default(void) {
   /* Default is no colloids, but other values are required. */
 
   colloid_options_t options = {
-      .ncell          = {2, 2, 2},         /* min. local list dimensions */
-      .nvel           = 19,                /* default bbl model */
-      .bbl_build_freq = 1,                 /* rebuild every step */
-      .rho0           = RHO_ZERO_DEFAULT,
-      .drmax          = DRMAX_DEFAULT,
-      .input          = colloid_io_options_default(),
-      .output         = colloid_io_options_default(),
-      .nfreq          = 0,                            /* No output */
+      .ncell            = {2, 2, 2},       /* min. local list dimensions */
+      .nvel             = 19,              /* default bbl model */
+      .bbl_build_freq   = 1,               /* rebuild every step */
+      .isgravity        = 0,
+      .isbuoyancy       = 0,
+      .iscountergravity = 0,               /* if gravity, default is yes */
+      .rho0             = RHO_ZERO_DEFAULT,
+      .drmax            = DRMAX_DEFAULT,
+      .input            = colloid_io_options_default(),
+      .output           = colloid_io_options_default(),
+      .nfreq            = 0,                          /* No output */
 
       .have_colloids  = HAVE_COLLOIDS_DEFAULT         /* colloids or none */
   };
@@ -146,6 +149,9 @@ int colloid_options_to_json(const colloid_options_t * opts, cJSON ** json) {
     cJSON_AddItemToObject(myjson, "ncell", ncell);
     cJSON_AddNumberToObject(myjson, "nvel", opts->nvel);
     cJSON_AddNumberToObject(myjson, "bbl_build_freq", opts->bbl_build_freq);
+    cJSON_AddBoolToObject(myjson, "gravity", opts->isgravity);
+    cJSON_AddBoolToObject(myjson, "buoynacy", opts->isbuoyancy);
+    cJSON_AddBoolToObject(myjson, "countergravity", opts->iscountergravity);
     cJSON_AddNumberToObject(myjson, "rho0", opts->rho0);
     cJSON_AddNumberToObject(myjson, "drmax", opts->drmax);
 
@@ -187,10 +193,14 @@ int colloid_options_from_json(const cJSON * json, colloid_options_t * opts) {
   }
   else {
     /* all elements currently required to be present */
+    /* bar gravity, buoyancy, countergravity */
     cJSON * have   = cJSON_GetObjectItemCaseSensitive(json, "have_colloids");
     cJSON * ncell  = cJSON_GetObjectItemCaseSensitive(json, "ncell");
     cJSON * nvel   = cJSON_GetObjectItemCaseSensitive(json, "nvel");
     cJSON * bbl    = cJSON_GetObjectItemCaseSensitive(json, "bbl_build_freq");
+    cJSON * grav   = cJSON_GetObjectItemCaseSensitive(json, "gravity");
+    cJSON * buoy   = cJSON_GetObjectItemCaseSensitive(json, "buoyancy");
+    cJSON * anti   = cJSON_GetObjectItemCaseSensitive(json, "countergravity");
     cJSON * rho0   = cJSON_GetObjectItemCaseSensitive(json, "rho0");
     cJSON * drmax  = cJSON_GetObjectItemCaseSensitive(json, "drmax");
     cJSON * input  = cJSON_GetObjectItemCaseSensitive(json, "Input options");
@@ -207,6 +217,10 @@ int colloid_options_from_json(const cJSON * json, colloid_options_t * opts) {
     if (have) opts->have_colloids = cJSON_IsTrue(have);
     if (nvel) opts->nvel = cJSON_GetNumberValue(nvel);
     if (bbl)  opts->bbl_build_freq = cJSON_GetNumberValue(bbl);
+    if (grav) opts->isgravity = cJSON_IsTrue(grav);
+    if (buoy) opts->isbuoyancy = cJSON_IsTrue(buoy);
+    if (anti) opts->iscountergravity = cJSON_IsTrue(anti);
+
     if (rho0) opts->rho0 = cJSON_GetNumberValue(rho0);
     if (drmax) opts->drmax = cJSON_GetNumberValue(drmax);
 

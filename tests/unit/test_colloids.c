@@ -112,8 +112,11 @@ int test_colloids_info_initialise(pe_t * pe, cs_t * cs) {
 
     assert(fabs(info.rho0 - 1.0) < DBL_EPSILON);
 
-    assert(info.isgravity    == 0);
-    assert(info.isbuoyancy   == 0);
+    /* Check these options */
+    assert(info.options.isgravity        == 0);
+    assert(info.options.isbuoyancy       == 0);
+    assert(info.options.iscountergravity == 0);
+
     assert(fabs(info.fgravity[X] - 0.0) < DBL_EPSILON);
     assert(fabs(info.fgravity[Y] - 0.0) < DBL_EPSILON);
     assert(fabs(info.fgravity[Z] - 0.0) < DBL_EPSILON);

@@ -1,0 +1,181 @@
+Welcome to: Ludwig v0.24.0 (Serial version running on 1 process)
+Git commit: c0dbfb027be272755164faecbf3f87fda61fd8d6
+
+Start time: Fri Dec  4 15:18:28 2026
+
+Compiler:
+  name:           Gnu 15.3.0
+  version-string: 15.3.0
+  options:        -O2 -g -Wall -Wextra
+
+Note assertions via standard C assert() are on.
+
+Target thread model: OpenMP
+OpenMP threads: 5; maximum number of threads 11
+
+Read 22 user parameters from input
+
+No free energy selected
+
+System details
+--------------
+System size:    24 24 24
+Decomposition:  1 1 1
+Local domain:   24 24 24
+Periodic:       0 0 0
+Halo nhalo:     1
+Reorder:        true
+Initialised:    1
+
+System properties
+----------------
+Mean fluid density:           1.00000e+00
+Shear viscosity               1.00000e-01
+Bulk viscosity                1.00000e-01
+Temperature                   0.00000e+00
+External body force density   0.00000e+00  0.00000e+00  0.00000e+00
+External E-field amplitude    0.00000e+00  0.00000e+00  0.00000e+00
+External E-field frequency    0.00000e+00
+External magnetic field       0.00000e+00  0.00000e+00  0.00000e+00
+
+Lattice Boltzmann distributions
+-------------------------------
+Model:            d3q19  
+SIMD vector len:  1
+Number of sets:   1
+Halo type:        full halo
+Input format:     binary
+Output format:    binary
+I/O grid:         1 1 1
+
+Lattice Boltzmann collision
+---------------------------
+Relaxation time scheme:   M10
+Hydrodynamic modes:       on
+Ghost modes:              on
+Isothermal fluctuations:  off
+Shear relaxation time:    8.00000e-01
+Bulk relaxation time:     8.00000e-01
+Ghost relaxation time:    1.00000e+00
+[User   ] Random number seed: 8361235
+
+Hydrodynamics
+-------------
+Hydrodynamics: on
+
+Boundary walls
+--------------
+Boundary walls:                  X Y Z
+Boundary speed u_x (bottom):     0.0000000e+00
+Boundary speed u_x (top):        0.0000000e+00
+Boundary normal lubrication rc:  5.0000000e-01
+Boundary normal lubrication dh:  6.0000000e-01
+Wall boundary links allocated:   16992
+Memory (total, bytes):           271872
+Boundary shear initialise:       0
+
+Colloid information
+-------------------
+
+Colloid Options
+---------------
+Cell list:                       2 2 2
+LB link set:                     19
+BBL rebuild freq:                1
+Solid density rho0:              1.0000000e+00
+Max. displacement per dt:        8.0000000e-01
+
+Colloid i/o input options
+-------------------------
+Mode:                            ansi
+Record format:                   ascii
+Report:                          yes
+Number of files:                 1
+
+Colloid i/o output options
+--------------------------
+Mode:                            ansi
+Record format:                   ascii
+Report:                          yes
+Number of files:                 1
+
+Colloid output frequency:        0
+
+Requested one colloid via input:
+colloid_one_a0                2.3000000e+00
+colloid_one_ah                2.3000000e+00
+colloid_one_r                 3.5000000e+00  1.2500000e+01  1.2500000e+01
+colloid_one_v                 0.0000000e+00  0.0000000e+00  0.0000000e+00
+
+Initialised 1 colloid
+
+Colloid cell list information
+-----------------------------
+Input radius maximum:         2.3000000e+00
+Final cell list:              8 8 8
+Final cell lengths:           3.0000000e+00  3.0000000e+00  3.0000000e+00
+
+Sedimentation force on:       yes
+Sedimentation force:         -1.0000000e-03  0.0000000e+00  0.0000000e+00
+Counterbalancing force on:    no
+
+Initial conditions.
+
+Scalars - total mean variance min max
+[rho]       13768.00  1.00000000000  2.2204460e-16  1.00000000000  1.00000000000
+
+Momentum - x y z
+[total   ]  0.0000000e+00  0.0000000e+00  0.0000000e+00
+[fluid   ]  0.0000000e+00  0.0000000e+00  0.0000000e+00
+[colloids]  0.0000000e+00  0.0000000e+00  0.0000000e+00
+[walls   ]  0.0000000e+00  0.0000000e+00  0.0000000e+00
+
+Starting time step loop.
+
+Particle statistics:
+
+Colloid velocities - x y z
+[minimum ] -9.3210533e-06  7.5631723e-18  1.5504233e-18
+[maximum ] -9.3210533e-06  7.5631723e-18  1.5504233e-18
+
+Scalars - total mean variance min max
+[rho]       13768.00  1.00000000000  1.2740919e-12  0.99999646353  1.00003797825
+
+Momentum - x y z
+[total   ] -1.0000000e-02 -1.4091384e-14  3.5056258e-16
+[fluid   ] -5.2085504e-04 -1.3457985e-14  2.3939184e-16
+[colloids] -4.7951540e-04  4.2131226e-16  2.7904017e-17
+[walls   ] -8.9996296e-03 -1.0547119e-15  8.3266727e-17
+
+Velocity - x y z
+[minimum ] -8.7369048e-06 -6.1189570e-06 -6.1189570e-06
+[maximum ]  1.7259193e-06  6.1189570e-06  6.1189570e-06
+
+Completed cycle 10
+
+Timer resolution: 1e-06 second
+
+Timer statistics
+             Section:       tmin       tmax      total
+               Total:      0.032      0.032      0.032   0.032360 (1 call)
+      Time step loop:      0.002      0.004      0.023   0.002340 (10 calls)
+         Propagation:      0.000      0.001      0.005   0.000504 (10 calls)
+    Propagtn (krnl) :      0.000      0.001      0.005   0.000503 (10 calls)
+           Collision:      0.001      0.001      0.006   0.000623 (10 calls)
+   Collision (krnl) :      0.001      0.001      0.006   0.000622 (10 calls)
+       Lattice halos:      0.000      0.000      0.004   0.000186 (20 calls)
+            -> irecv:      0.000      0.000      0.000   0.000001 (20 calls)
+             -> pack:      0.000      0.000      0.002   0.000093 (20 calls)
+            -> isend:      0.000      0.000      0.000   0.000001 (20 calls)
+          -> waitall:      0.000      0.000      0.000   0.000001 (20 calls)
+           -> unpack:      0.000      0.000      0.002   0.000091 (20 calls)
+       phi gradients:      0.000      0.000      0.000   0.000000 (10 calls)
+              Forces:      0.000      0.000      0.000   0.000004 (10 calls)
+             Rebuild:      0.000      0.000      0.002   0.000229 (10 calls)
+                 BBL:      0.000      0.000      0.003   0.000313 (10 calls)
+      Particle halos:      0.000      0.000      0.000   0.000014 (10 calls)
+   Force calculation:      0.000      0.000      0.000   0.000001 (10 calls)
+          phi update:      0.000      0.000      0.000   0.000000 (10 calls)
+Diagnostics / output:      0.000      0.002      0.002   0.000191 (10 calls)
+End time: Fri Dec  4 15:18:28 2026
+Ludwig finished normally.
