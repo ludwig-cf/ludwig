@@ -30,7 +30,6 @@ int test_colloids_info_cell_coords(colloids_info_t * cinfo);
 int test_colloids_info_initialise(pe_t * pe, cs_t * cs);
 int test_colloids_info_finalise(pe_t * pe, cs_t * cs);
 
-
 /*****************************************************************************
  *
  *  test_colloids_info_suite
@@ -39,7 +38,7 @@ int test_colloids_info_finalise(pe_t * pe, cs_t * cs);
 
 int test_colloids_info_suite(void) {
 
-  int ncell[3];
+  int    ncell[3];
   pe_t * pe = NULL;
   cs_t * cs = NULL;
 
@@ -94,27 +93,27 @@ int test_colloids_info_initialise(pe_t * pe, cs_t * cs) {
 
   {
     colloid_options_t options = colloid_options_default();
-    colloids_info_t info = {};
+    colloids_info_t   info    = {};
 
     ifail = colloids_info_initialise(pe, cs, &options, &info);
     assert(ifail == 0);
 
-    assert(info.nhalo      == 1);
-    assert(info.ntotal     == 0);
+    assert(info.nhalo == 1);
+    assert(info.ntotal == 0);
     assert(info.nallocated == 0);
-    assert(info.ncell[X]   == options.ncell[X]);
-    assert(info.ncell[Y]   == options.ncell[Y]);
-    assert(info.ncell[Z]   == options.ncell[Z]);
+    assert(info.ncell[X] == options.ncell[X]);
+    assert(info.ncell[Y] == options.ncell[Y]);
+    assert(info.ncell[Z] == options.ncell[Z]);
     /* strides */
     /* sites */
 
-    assert(info.nsubgrid     == 0);
+    assert(info.nsubgrid == 0);
 
     assert(fabs(info.rho0 - 1.0) < DBL_EPSILON);
 
     /* Check these options */
-    assert(info.options.isgravity        == 0);
-    assert(info.options.isbuoyancy       == 0);
+    assert(info.options.isgravity == 0);
+    assert(info.options.isbuoyancy == 0);
     assert(info.options.iscountergravity == 0);
 
     assert(fabs(info.fgravity[X] - 0.0) < DBL_EPSILON);
@@ -124,15 +123,15 @@ int test_colloids_info_initialise(pe_t * pe, cs_t * cs) {
     assert(fabs(info.bgravity[Y] - 0.0) < DBL_EPSILON);
     assert(fabs(info.bgravity[Z] - 0.0) < DBL_EPSILON);
 
-    assert(info.clist     != NULL);
-    assert(info.map_old   == NULL);
-    assert(info.map_new   == NULL);
-    assert(info.headall   == NULL);
+    assert(info.clist != NULL);
+    assert(info.map_old == NULL);
+    assert(info.map_new == NULL);
+    assert(info.headall == NULL);
     assert(info.headlocal == NULL);
 
-    assert(info.pe        == pe);
-    assert(info.cs        == cs);
-    assert(info.target    != NULL);
+    assert(info.pe == pe);
+    assert(info.cs == cs);
+    assert(info.target != NULL);
 
     colloids_info_finalise(&info);
   }
@@ -141,7 +140,7 @@ int test_colloids_info_initialise(pe_t * pe, cs_t * cs) {
 
   {
     colloid_options_t opts = colloid_options_have_colloids(1);
-    colloids_info_t info   = {};
+    colloids_info_t   info = {};
 
     ifail = colloids_info_initialise(pe, cs, &opts, &info);
     assert(ifail == 0);
@@ -173,14 +172,13 @@ int test_colloids_info_finalise(pe_t * pe, cs_t * cs) {
     assert(ifail == 0);
 
     /* A subset of components... */
-    assert(info.nhalo  == 0);
-    assert(info.clist  == NULL);
+    assert(info.nhalo == 0);
+    assert(info.clist == NULL);
     assert(info.target == NULL);
   }
 
   return ifail;
 }
-
 
 /*****************************************************************************
  *
@@ -219,7 +217,7 @@ int test_colloids_info_with_ncell(pe_t * pe, cs_t * cs, int ncellref[3]) {
   colloids_info_lcell(cinfo, lcell);
 
   for (ia = 0; ia < 3; ia++) {
-    lcellref = ltot[ia] / (mpi_cartsz[ia]*ncellref[ia]);
+    lcellref = ltot[ia] / (mpi_cartsz[ia] * ncellref[ia]);
     test_assert(fabs(lcell[ia] - lcellref) < TEST_DOUBLE_TOLERANCE);
   }
 
@@ -241,20 +239,20 @@ int test_colloids_info_with_ncell(pe_t * pe, cs_t * cs, int ncellref[3]) {
 
 int test_colloids_info_add_local(colloids_info_t * cinfo) {
 
-  int index;
-  int ncount;
-  int ncolloid;
-  int noffset[3];
-  int icell[3];
+  int    index;
+  int    ncount;
+  int    ncolloid;
+  int    noffset[3];
+  int    icell[3];
   double r[3];
   double lmin[3];
 
-  double a0 = 2.3;
-  double ah = 2.3;
-  colloid_state_t s = {};
+  double          a0 = 2.3;
+  double          ah = 2.3;
+  colloid_state_t s  = {};
 
   colloid_t * pcref = NULL;
-  colloid_t * pc = NULL;
+  colloid_t * pc    = NULL;
 
   assert(cinfo);
 
@@ -265,9 +263,9 @@ int test_colloids_info_add_local(colloids_info_t * cinfo) {
 
   /* This should not go in locally */
 
-  r[X] = lmin[X] + 1.0*(noffset[X] - 1);
-  r[Y] = lmin[Y] + 1.0*(noffset[Y] - 1);
-  r[Z] = lmin[Z] + 1.0*(noffset[Z] - 1);
+  r[X] = lmin[X] + 1.0 * (noffset[X] - 1);
+  r[Y] = lmin[Y] + 1.0 * (noffset[Y] - 1);
+  r[Z] = lmin[Z] + 1.0 * (noffset[Z] - 1);
 
   colloid_state_init_sphere(index, a0, ah, r, &s);
   colloids_info_add_local(cinfo, &s, &pcref);
@@ -275,9 +273,9 @@ int test_colloids_info_add_local(colloids_info_t * cinfo) {
 
   /* This one will, giving one colloid per MPI task */
 
-  r[X] = lmin[X] + 1.0*(noffset[X] + 1);
-  r[Y] = lmin[Y] + 1.0*(noffset[Y] + 1);
-  r[Z] = lmin[Z] + 1.0*(noffset[Z] + 1);
+  r[X] = lmin[X] + 1.0 * (noffset[X] + 1);
+  r[Y] = lmin[Y] + 1.0 * (noffset[Y] + 1);
+  r[Z] = lmin[Z] + 1.0 * (noffset[Z] + 1);
 
   colloid_state_init_sphere(index, a0, ah, r, &s);
   colloids_info_add_local(cinfo, &s, &pcref);
@@ -309,10 +307,10 @@ int test_colloids_info_add_local(colloids_info_t * cinfo) {
 
 int test_colloids_info_cell_coords(colloids_info_t * cinfo) {
 
-  int ncell[3];
-  int icell[3];
-  int nlocal[3];
-  int noffset[3];
+  int    ncell[3];
+  int    icell[3];
+  int    nlocal[3];
+  int    noffset[3];
   double r[3];
   double lcell[3];
   double lmin[3];
@@ -329,9 +327,9 @@ int test_colloids_info_cell_coords(colloids_info_t * cinfo) {
 
   /* Start in local cell [1,1,1] */
 
-  r[X] = lmin[X] + 1.0*noffset[X] + 0.5*delta;
-  r[Y] = lmin[Y] + 1.0*noffset[Y] + 0.5*delta;
-  r[Z] = lmin[Z] + 1.0*noffset[Z] + 0.5*delta;
+  r[X] = lmin[X] + 1.0 * noffset[X] + 0.5 * delta;
+  r[Y] = lmin[Y] + 1.0 * noffset[Y] + 0.5 * delta;
+  r[Z] = lmin[Z] + 1.0 * noffset[Z] + 0.5 * delta;
 
   colloids_info_cell_coords(cinfo, r, icell);
   test_assert(icell[X] == 1);
@@ -351,9 +349,9 @@ int test_colloids_info_cell_coords(colloids_info_t * cinfo) {
 
   /* Move two cells up to [2,2,2] */
 
-  r[X] += 2.0*lcell[X];
-  r[Y] += 2.0*lcell[Y];
-  r[Z] += 2.0*lcell[Z];
+  r[X] += 2.0 * lcell[X];
+  r[Y] += 2.0 * lcell[Y];
+  r[Z] += 2.0 * lcell[Z];
 
   colloids_info_cell_coords(cinfo, r, icell);
   test_assert(icell[X] == 2);
@@ -375,9 +373,9 @@ int test_colloids_info_cell_coords(colloids_info_t * cinfo) {
   /* And this should catapult us to the last cell in each direction
    * in the halo region */
 
-  r[X] += 1.0*nlocal[X];
-  r[Y] += 1.0*nlocal[Y];
-  r[Z] += 1.0*nlocal[Z];
+  r[X] += 1.0 * nlocal[X];
+  r[Y] += 1.0 * nlocal[Y];
+  r[Z] += 1.0 * nlocal[Z];
 
   colloids_info_cell_coords(cinfo, r, icell);
 

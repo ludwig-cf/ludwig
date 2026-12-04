@@ -20,16 +20,14 @@ typedef struct colloid_options_s colloid_options_t;
 
 struct colloid_options_s {
 
-  int    ncell[3];            /* local cell list extent (request, global) */
-  int    nvel;                /* discrete velocities in model */
-  int    bbl_build_freq;      /* every so many timesteps */
-
-  int isgravity;              /* Gravity flag */
-  int isbuoyancy;             /* Buoyancy flag */
-  int iscountergravity;       /* Force on fluid to counteract gravity flag */
-
-  double rho0;                /* Colloid density (uniform) */
-  double drmax;               /* Max. colloid displacement update per step */
+  int    ncell[3];         /* local cell list extent (request, global) */
+  int    nvel;             /* discrete velocities in model */
+  int    bbl_build_freq;   /* every so many timesteps */
+  int    isgravity;        /* Gravity flag */
+  int    isbuoyancy;       /* Buoyancy flag */
+  int    iscountergravity; /* Force on fluid to counteract gravity flag */
+  double rho0;             /* Colloid density (uniform) */
+  double drmax;            /* Max. colloid displacement update per step */
 
   /* i/o details */
   colloid_io_options_t input;  /* input mode, format, ... */
@@ -37,7 +35,7 @@ struct colloid_options_s {
   int                  nfreq;  /* Output frequency */
 
   /* Additional switches etc */
-  int have_colloids;           /* if one or more colloids globally */
+  int have_colloids; /* if one or more colloids globally */
 };
 
 colloid_options_t colloid_options_default(void);
@@ -51,5 +49,5 @@ int colloid_options_to_json(const colloid_options_t * opts, cJSON ** json);
 int colloid_options_from_json(const cJSON * json, colloid_options_t * opts);
 
 int colloid_options_to_vinfo(rt_t * rt, rt_enum_t level,
-			     const colloid_options_t * options);
+                             const colloid_options_t * options);
 #endif

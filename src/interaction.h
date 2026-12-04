@@ -45,14 +45,14 @@ typedef int (*stat_ft)(void * self, double * stats);
 int interact_create(pe_t * pe, cs_t * cs, interact_t ** pobj);
 void interact_free(interact_t * obj);
 int interact_potential_add(interact_t * obj, interact_enum_t it,
-			   void * potential, compute_ft compute);
+                           void * potential, compute_ft compute);
 int interact_statistic_add(interact_t * obj, interact_enum_t it,
-			   void * potential, stat_ft stats);
+                           void * potential, stat_ft stats);
 int interact_rc_set(interact_t * obj, interact_enum_t it, double rc);
 int interact_hc_set(interact_t * obj, interact_enum_t it, double hc);
 int interact_range_check(interact_t * obj, colloids_info_t * cinfo);
 int interact_compute(interact_t * interact, colloids_info_t * cinfo,
-		     map_t * map, ewald_t * ewald);
+                     map_t * map, ewald_t * ewald);
 int interact_pairwise(interact_t * interact, colloids_info_t * cinfo);
 int interact_wall(interact_t * interact, colloids_info_t * cinfo);
 int interact_bonds(interact_t * obj, colloids_info_t * cinfo);
@@ -70,15 +70,14 @@ int interact_rcmax(interact_t * obj, double * rcmax);
 
 int colloids_update_forces_zero(colloids_info_t * cinfo);
 int colloids_update_forces_ext(colloids_info_t * cinfo);
-int colloids_update_forces_external(colloids_info_t * cinfo,
-				    physics_t * phys);
+int colloids_update_forces_external(colloids_info_t * cinfo, physics_t * phys);
 int colloids_update_forces_fluid_gravity(colloids_info_t * cinfo, map_t * map,
-					 physics_t * phys);
+                                         physics_t * phys);
 int colloids_update_forces_fluid_driven(colloids_info_t * cinfo, map_t * map,
-					physics_t * phys);
+                                        physics_t * phys);
 int colloids_update_forces_fluid_body_force(colloids_info_t * cinfo,
-					    const physics_t * phys);
+                                            const physics_t * phys);
 int colloids_update_forces_buoyancy(colloids_info_t * cinfo, map_t * map,
-				    physics_t * phys);
+                                    physics_t * phys);
 
 #endif

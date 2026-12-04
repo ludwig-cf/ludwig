@@ -73,18 +73,22 @@ int test_colloid_options_default(void) {
   assert(options.ncell[0] == 2);
   assert(options.ncell[1] == 2);
   assert(options.ncell[2] == 2);
-  assert(options.nvel     == 19);
+  assert(options.nvel == 19);
 
   assert(options.bbl_build_freq == 1);
 
-  assert(options.isgravity        == 0);
-  assert(options.isbuoyancy       == 0);
+  assert(options.isgravity == 0);
+  assert(options.isbuoyancy == 0);
   assert(options.iscountergravity == 0);
 
-  if (fabs(options.rho0  - 1.0) > DBL_EPSILON) ifail = -1;
+  if (fabs(options.rho0 - 1.0) > DBL_EPSILON) {
+    ifail = -1;
+  }
   assert(ifail == 0);
 
-  if (fabs(options.drmax - 0.8) > DBL_EPSILON) ifail = -2;
+  if (fabs(options.drmax - 0.8) > DBL_EPSILON) {
+    ifail = -2;
+  }
   assert(ifail == 0);
 
   assert(colloid_io_options_valid(&options.input));
@@ -115,9 +119,11 @@ int test_colloid_options_have_colloids(void) {
     colloid_options_t opts = colloid_options_have_colloids(have_colloids);
 
     assert(opts.have_colloids == have_colloids);
-    assert(opts.nvel  == 19);
+    assert(opts.nvel == 19);
     assert(opts.nfreq == 0);
-    if (opts.nfreq != 0) ifail = -1;
+    if (opts.nfreq != 0) {
+      ifail = -1;
+    }
   }
 
   /* With have_colloids flag */
@@ -126,9 +132,11 @@ int test_colloid_options_have_colloids(void) {
     colloid_options_t opts = colloid_options_have_colloids(have_colloids);
 
     assert(opts.have_colloids == have_colloids);
-    assert(opts.nvel  == 19);
+    assert(opts.nvel == 19);
     assert(opts.nfreq == 0);
-    if (opts.nfreq != 0) ifail = -1;
+    if (opts.nfreq != 0) {
+      ifail = -1;
+    }
   }
 
   return ifail;
@@ -153,9 +161,11 @@ int test_colloid_options_ncell(void) {
     assert(opts.ncell[0] == ncell[0]);
     assert(opts.ncell[1] == ncell[1]);
     assert(opts.ncell[2] == ncell[2]);
-    assert(opts.nvel     == 19);
-    assert(opts.nfreq    == 0);
-    if (opts.nfreq != 0) ifail = -1;
+    assert(opts.nvel == 19);
+    assert(opts.nfreq == 0);
+    if (opts.nfreq != 0) {
+      ifail = -1;
+    }
   }
 
   return ifail;
@@ -250,25 +260,33 @@ int test_colloid_options_to_json(void) {
 
       if (jhave) {
         /* Default option is no colloids */
-        if (0 != cJSON_IsTrue(jhave)) ifail = -1;
+        if (0 != cJSON_IsTrue(jhave)) {
+          ifail = -1;
+        }
         assert(ifail == 0);
       }
       /* Test a subset of components */
       if (jnvel) {
         int nvel = cJSON_GetNumberValue(jnvel);
-        if (nvel != opts.nvel) ifail = -1;
+        if (nvel != opts.nvel) {
+          ifail = -1;
+        }
         assert(ifail == 0);
       }
 
       if (jrho0) {
         double rho0 = cJSON_GetNumberValue(jrho0);
-        if (fabs(rho0 - opts.rho0) > DBL_EPSILON) ifail = -1;
+        if (fabs(rho0 - opts.rho0) > DBL_EPSILON) {
+          ifail = -1;
+        }
         assert(ifail == 0);
       }
 
       if (jdrmax) {
         double drmax = cJSON_GetNumberValue(jdrmax);
-        if (fabs(drmax - opts.drmax) > DBL_EPSILON) ifail = -2;
+        if (fabs(drmax - opts.drmax) > DBL_EPSILON) {
+          ifail = -2;
+        }
         assert(ifail == 0);
       }
 
@@ -322,27 +340,27 @@ int test_colloid_options_from_json(void) {
       assert(opts.ncell[0] == 3);
       assert(opts.ncell[1] == 4);
       assert(opts.ncell[2] == 5);
-      assert(opts.nvel     == 27);
+      assert(opts.nvel == 27);
 
       assert(opts.bbl_build_freq == 10);
       assert(opts.isgravity == 1);
       assert(opts.isbuoyancy == 1);
       assert(opts.iscountergravity == 1);
 
-      assert(fabs(opts.rho0 - 2.0)  < DBL_EPSILON);
+      assert(fabs(opts.rho0 - 2.0) < DBL_EPSILON);
       assert(fabs(opts.drmax - 1.0) < DBL_EPSILON);
 
       /* Input */
-      assert(opts.input.mode      == COLLOID_IO_MODE_ANSI);
+      assert(opts.input.mode == COLLOID_IO_MODE_ANSI);
       assert(opts.input.iorformat == IO_RECORD_BINARY);
-      assert(opts.input.report    == 0);
+      assert(opts.input.report == 0);
       assert(opts.input.iogrid[0] == 6);
       assert(opts.input.iogrid[1] == 7);
       assert(opts.input.iogrid[2] == 8);
       /* Output */
-      assert(opts.output.mode      == COLLOID_IO_MODE_MPIIO);
+      assert(opts.output.mode == COLLOID_IO_MODE_MPIIO);
       assert(opts.output.iorformat == IO_RECORD_ASCII);
-      assert(opts.output.report    != 0);
+      assert(opts.output.report != 0);
       assert(opts.output.iogrid[0] == 0);
       assert(opts.output.iogrid[1] == 1);
       assert(opts.output.iogrid[2] == 2);
@@ -364,8 +382,8 @@ int test_colloid_options_from_json(void) {
 
 int test_colloid_options_to_vinfo(pe_t * pe) {
 
-  int ifail = 0;
-  rt_t * rt = NULL;
+  int    ifail = 0;
+  rt_t * rt    = NULL;
 
   colloid_options_t opts = colloid_options_default();
 
